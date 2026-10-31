@@ -1,0 +1,62 @@
+# Metrics run by analysis.registry.run_metrics, in this order (dependencies are run first).
+# Entry: name (a registered metric), enabled (default true), params (keyword arguments for the metric).
+# Each metric stores its result in the section of the same name in metrics.json.
+metrics:
+  - name: trend
+
+  - name: domestic_premium
+    params:
+      purity:                      # domestic series: [global series, fineness]
+        geram18: [ons, 0.75]
+        silver_999: [silver, 0.999]
+
+  - name: decomposition
+    params:
+      assets:
+        geram18: {world: ons, since: ["2016-01-01", "2025-10-29", "2026-07-29"]}
+        silver_999: {world: silver, since: ["2021-01-01", "2025-10-29", "2026-07-29"]}
+
+  - name: weekly_correlation
+    params:
+      world: {geram18: ons, silver_999: silver}
+
+  - name: gold_silver_ratio
+
+  - name: forward_returns
+    params:
+      surge_weeks: 13
+      surge_pct: 0.30
+      high_weeks: 52
+      ons_below_high: [-0.35, -0.20]
+      silver_below_high: -0.45
+
+  - name: drawdowns_over_15pct
+    params:
+      symbols: [price_dollar_rl, geram18]
+      depth: 0.15
+
+  - name: volume
+    params:
+      symbols: [GLD, SLV]
+
+  - name: capitulation
+    params:
+      drops: {GLD: -0.025, SLV: -0.04}
+
+  - name: cot
+    params:
+      markets: {gold: GLD, silver: SLV}
+
+  - name: advanced
+    params:
+      tgju: [ons, silver, price_dollar_rl, geram18, silver_999]
+      global_etfs: [GLD, SLV]
+
+  - name: base_metals
+  - name: iran_equities
+  - name: iran_funds
+
+  - name: macro
+    params:
+      lag_days: 22
+      corr_days: 60
