@@ -1,0 +1,653 @@
+# Asset registry: every series the collectors fetch. Edit by hand.
+assets:
+- id: price_dollar_rl
+  name_fa: دلار آزاد
+  source: tgju
+  symbol: 'price_dollar_rl'
+  unit: IRR
+  groups:
+  - domestic
+- id: price_eur
+  name_fa: یورو
+  source: tgju
+  symbol: 'price_eur'
+  unit: IRR
+  groups:
+  - domestic
+- id: price_aed
+  name_fa: درهم امارات
+  source: tgju
+  symbol: 'price_aed'
+  unit: IRR
+  groups:
+  - domestic
+- id: price_gbp
+  name_fa: پوند انگلیس
+  source: tgju
+  symbol: 'price_gbp'
+  unit: IRR
+  groups:
+  - domestic
+- id: price_try
+  name_fa: لیر ترکیه
+  source: tgju
+  symbol: 'price_try'
+  unit: IRR
+  groups:
+  - domestic
+- id: crypto_tether_irr
+  name_fa: تتر
+  source: tgju
+  symbol: 'crypto-tether-irr'
+  unit: IRR
+  groups:
+  - domestic
+- id: geram18
+  name_fa: طلای ۱۸ عیار (گرم)
+  source: tgju
+  symbol: 'geram18'
+  unit: IRR
+  groups:
+  - domestic
+- id: geram24
+  name_fa: طلای ۲۴ عیار (گرم)
+  source: tgju
+  symbol: 'geram24'
+  unit: IRR
+  groups:
+  - domestic
+- id: mesghal
+  name_fa: مثقال طلا
+  source: tgju
+  symbol: 'mesghal'
+  unit: IRR
+  groups:
+  - domestic
+- id: sekee
+  name_fa: سکه امامی
+  source: tgju
+  symbol: 'sekee'
+  unit: IRR
+  groups:
+  - domestic
+- id: sekeb
+  name_fa: سکه بهار آزادی
+  source: tgju
+  symbol: 'sekeb'
+  unit: IRR
+  groups:
+  - domestic
+- id: nim
+  name_fa: نیم سکه
+  source: tgju
+  symbol: 'nim'
+  unit: IRR
+  groups:
+  - domestic
+- id: rob
+  name_fa: ربع سکه
+  source: tgju
+  symbol: 'rob'
+  unit: IRR
+  groups:
+  - domestic
+- id: gerami
+  name_fa: سکه گرمی
+  source: tgju
+  symbol: 'gerami'
+  unit: IRR
+  groups:
+  - domestic
+- id: silver_999
+  name_fa: نقره ۹۹۹ (گرم)
+  source: tgju
+  symbol: 'silver_999'
+  unit: IRR
+  groups:
+  - domestic
+- id: ons
+  name_fa: انس طلا
+  source: tgju
+  symbol: 'ons'
+  unit: USD
+  groups:
+  - global
+- id: silver
+  name_fa: انس نقره
+  source: tgju
+  symbol: 'silver'
+  unit: USD
+  groups:
+  - global
+- id: oil_brent
+  name_fa: نفت برنت
+  source: tgju
+  symbol: 'oil_brent'
+  unit: USD
+  groups:
+  - global
+- id: crypto_bitcoin
+  name_fa: بیت‌کوین
+  source: tgju
+  symbol: 'crypto-bitcoin'
+  unit: USD
+  groups:
+  - global
+- id: basemetal_copper
+  name_fa: مس COMEX (هر پوند)
+  source: tgju
+  symbol: 'basemetal-copper'
+  unit: USD
+  groups:
+  - global
+- id: basemetal_london_copper
+  name_fa: مس LME (هر تن)
+  source: tgju
+  symbol: 'basemetal-london-copper'
+  unit: USD
+  groups:
+  - global
+- id: basemetal_zinc
+  name_fa: روی LME (هر تن)
+  source: tgju
+  symbol: 'basemetal-zinc'
+  unit: USD
+  groups:
+  - global
+- id: gc_f
+  name_fa: COMEX gold futures (front month), USD/oz
+  source: yahoo
+  symbol: 'GC=F'
+  unit: USD
+  groups:
+  - global
+- id: si_f
+  name_fa: COMEX silver futures (front month), USD/oz
+  source: yahoo
+  symbol: 'SI=F'
+  unit: USD
+  groups:
+  - global
+- id: gld
+  name_fa: SPDR Gold Shares ETF
+  source: yahoo
+  symbol: 'GLD'
+  unit: USD
+  groups:
+  - global
+- id: slv
+  name_fa: iShares Silver Trust ETF
+  source: yahoo
+  symbol: 'SLV'
+  unit: USD
+  groups:
+  - global
+- id: hg_f
+  name_fa: COMEX copper futures (front month), USD/lb
+  source: yahoo
+  symbol: 'HG=F'
+  unit: USD
+  groups:
+  - global
+- id: cper
+  name_fa: United States Copper Index Fund
+  source: yahoo
+  symbol: 'CPER'
+  unit: USD
+  groups:
+  - global
+- id: copx
+  name_fa: Global X Copper Miners ETF
+  source: yahoo
+  symbol: 'COPX'
+  unit: USD
+  groups:
+  - global
+- id: dx_y_nyb
+  name_fa: US dollar index (DXY)
+  source: yahoo
+  symbol: 'DX-Y.NYB'
+  unit: USD
+  groups:
+  - global
+- id: tnx
+  name_fa: US 10-year Treasury yield x10
+  source: yahoo
+  symbol: '^TNX'
+  unit: USD
+  groups:
+  - global
+- id: cot_gold
+  name_fa: COT gold
+  source: cot
+  symbol: '088691'
+  unit: contracts
+  groups:
+  - cot
+- id: cot_silver
+  name_fa: COT silver
+  source: cot
+  symbol: '084691'
+  unit: contracts
+  groups:
+  - cot
+- id: cot_copper
+  name_fa: COT copper
+  source: cot
+  symbol: '085692'
+  unit: contracts
+  groups:
+  - cot
+- id: ts_35425587644337450
+  name_fa: فملی
+  source: tsetmc
+  ins_code: '35425587644337450'
+  unit: IRR
+  groups:
+  - copper_stock
+- id: ts_66772024744156373
+  name_fa: فباهنر
+  source: tsetmc
+  ins_code: '66772024744156373'
+  unit: IRR
+  groups:
+  - copper_stock
+- id: ts_22424135367941584
+  name_fa: فافق
+  source: tsetmc
+  ins_code: '22424135367941584'
+  unit: IRR
+  groups:
+  - copper_stock
+- id: ts_52455922800537930
+  name_fa: تکنار
+  source: tsetmc
+  ins_code: '52455922800537930'
+  unit: IRR
+  groups:
+  - copper_stock
+- id: ts_54277068923045214
+  name_fa: فسرب
+  source: tsetmc
+  ins_code: '54277068923045214'
+  unit: IRR
+  groups:
+  - zinc_stock
+- id: ts_29974853866926823
+  name_fa: فروی
+  source: tsetmc
+  ins_code: '29974853866926823'
+  unit: IRR
+  groups:
+  - zinc_stock
+- id: ts_69562625496483761
+  name_fa: کروی
+  source: tsetmc
+  ins_code: '69562625496483761'
+  unit: IRR
+  groups:
+  - zinc_stock
+- id: ts_8725363201030474
+  name_fa: فگستر
+  source: tsetmc
+  ins_code: '8725363201030474'
+  unit: IRR
+  groups:
+  - zinc_stock
+- id: ts_67170215467608124
+  name_fa: زنگان
+  source: tsetmc
+  ins_code: '67170215467608124'
+  unit: IRR
+  groups:
+  - zinc_stock
+- id: ts_55373808401388162
+  name_fa: فتوسا
+  source: tsetmc
+  ins_code: '55373808401388162'
+  unit: IRR
+  groups:
+  - zinc_stock
+- id: ts_22839330962768817
+  name_fa: آتیمس
+  source: tsetmc
+  ins_code: '22839330962768817'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: ts_36255121262639515
+  name_fa: مسگون
+  source: tsetmc
+  ins_code: '36255121262639515'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: ts_53059909885484371
+  name_fa: رویین
+  source: tsetmc
+  ins_code: '53059909885484371'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: ts_43358402418932595
+  name_fa: آذرین
+  source: tsetmc
+  ins_code: '43358402418932595'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: ts_43664630566988630
+  name_fa: فلزفارابی
+  source: tsetmc
+  ins_code: '43664630566988630'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: ts_70515583859928047
+  name_fa: متال
+  source: tsetmc
+  ins_code: '70515583859928047'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: ts_59641261891847088
+  name_fa: معدن
+  source: tsetmc
+  ins_code: '59641261891847088'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: ts_25422370845365439
+  name_fa: حدید
+  source: tsetmc
+  ins_code: '25422370845365439'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: ts_71051000490303906
+  name_fa: پولاد
+  source: tsetmc
+  ins_code: '71051000490303906'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: ts_24907784641855842
+  name_fa: استیل
+  source: tsetmc
+  ins_code: '24907784641855842'
+  unit: IRR
+  groups:
+  - metal_fund
+- id: silver_etf
+  name_fa: سیلور
+  source: tsetmc
+  ins_code: '18156575395080321'
+  unit: IRR
+  groups:
+  - silver_fund
+- id: simin
+  name_fa: سیمین
+  source: tsetmc
+  ins_code: '33761569293467411'
+  unit: IRR
+  groups:
+  - silver_fund
+- id: ayar
+  name_fa: عیار
+  source: tsetmc
+  ins_code: '34144395039913458'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: lotus
+  name_fa: طلا
+  source: tsetmc
+  ins_code: '46700660505281786'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: kahroba
+  name_fa: کهربا
+  source: tsetmc
+  ins_code: '25559236668122210'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: riton
+  name_fa: ریتون
+  source: tsetmc
+  ins_code: '14035144070182412'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: mesghal_fund
+  name_fa: مثقال
+  source: tsetmc
+  ins_code: '32469128621155736'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: miras
+  name_fa: میراث
+  source: tsetmc
+  ins_code: '53633583359422860'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: zarfam
+  name_fa: زرفام
+  source: tsetmc
+  ins_code: '33144542989832366'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: zargar
+  name_fa: زرگر
+  source: tsetmc
+  ins_code: '16817885126368964'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: derakhshan
+  name_fa: درخشان
+  source: tsetmc
+  ins_code: '61805666737517582'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: rose_toranj
+  name_fa: رز ترنج
+  source: tsetmc
+  ins_code: '20244389840999638'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: nab
+  name_fa: ناب
+  source: tsetmc
+  ins_code: '30582275818828857'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: jam_tala
+  name_fa: جام طلا
+  source: tsetmc
+  ins_code: '35389487611786089'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: synergy
+  name_fa: سینرژی
+  source: tsetmc
+  ins_code: '15001802434062073'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: tabesh
+  name_fa: تابش
+  source: tsetmc
+  ins_code: '9089296888187061'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: layan
+  name_fa: لیان
+  source: tsetmc
+  ins_code: '6362118829011821'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: zar
+  name_fa: زر
+  source: tsetmc
+  ins_code: '33254899395816171'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: javaher
+  name_fa: جواهر
+  source: tsetmc
+  ins_code: '38544104313215500'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: zarvan
+  name_fa: زروان
+  source: tsetmc
+  ins_code: '28255729477187163'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: atash
+  name_fa: آتش
+  source: tsetmc
+  ins_code: '56987424987755487'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: zomorod
+  name_fa: زمرد
+  source: tsetmc
+  ins_code: '64795751499397128'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: siglo
+  name_fa: سیگلو
+  source: tsetmc
+  ins_code: '10098482000925815'
+  unit: IRR
+  groups:
+  - silver_fund
+- id: nafis
+  name_fa: نفیس
+  source: tsetmc
+  ins_code: '4626686276232042'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: alton
+  name_fa: آلتون
+  source: tsetmc
+  ins_code: '28374437855144739'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: qirat
+  name_fa: قیراط
+  source: tsetmc
+  ins_code: '6237807001018762'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: saffron
+  name_fa: سافرون
+  source: tsetmc
+  ins_code: '51200575796028449'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: emerald
+  name_fa: امرالد
+  source: tsetmc
+  ins_code: '30895446582685604'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: dafineh
+  name_fa: دفینه
+  source: tsetmc
+  ins_code: '13117618204212939'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: rose_gold
+  name_fa: رزگلد
+  source: tsetmc
+  ins_code: '17244733069907210'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: silva
+  name_fa: سیلوا
+  source: tsetmc
+  ins_code: '7887331100268907'
+  unit: IRR
+  groups:
+  - silver_fund
+- id: mehr_gold
+  name_fa: مهرگلد
+  source: tsetmc
+  ins_code: '48961821709187018'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: ghollak_gold
+  name_fa: قلک گلد
+  source: tsetmc
+  ins_code: '20611778787745873'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: dorna
+  name_fa: درنا
+  source: tsetmc
+  ins_code: '17248898258246807'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: goldis
+  name_fa: گلدیس
+  source: tsetmc
+  ins_code: '68376789401977331'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: negin_fars
+  name_fa: نگین فارس
+  source: tsetmc
+  ins_code: '53514992320442853'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: zariran
+  name_fa: زریران
+  source: tsetmc
+  ins_code: '7171962866271439'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: sian
+  name_fa: سیان
+  source: tsetmc
+  ins_code: '31765923007618205'
+  unit: IRR
+  groups:
+  - commodity_fund
+- id: hira
+  name_fa: هیرا
+  source: tsetmc
+  ins_code: '60406254194457384'
+  unit: IRR
+  groups:
+  - commodity_fund
