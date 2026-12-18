@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Tables copied unchanged from the collectors' SQLite file by `pipeline/load_warehouse.py`.
+    schema: raw
+    tables:
+      - name: assets
+        description: The asset registry (config/assets.yaml), one row per collected series.
+      - name: prices
+        description: TGJU daily OHLC. Domestic prices in IRR, world prices in USD.
+      - name: global_prices
+        description: Yahoo Finance daily OHLCV, dated by the exchange clock. Today's bar is never stored.
+      - name: cot
+        description: CFTC disaggregated Commitments of Traders, weekly positions as of Tuesday.
+      - name: ts_instruments
+        description: TSETMC (Tehran Stock Exchange) instruments that are collected.
+      - name: ts_prices
+        description: TSETMC daily prices, unadjusted, in IRR.
+      - name: ts_client_type
+        description: TSETMC daily buy/sell split between individual (real) and institutional (legal) traders.
+      - name: ts_fund_nav
+        description: TSETMC fund NAV snapshots, one per collection run.

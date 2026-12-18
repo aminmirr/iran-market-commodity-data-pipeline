@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_daily_prices__unioned
+    description: TGJU, Yahoo and TSETMC daily bars in one shape, joined to the registry. CFTC data is weekly and stays separate.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, price_date]
+    columns:
+      - name: asset_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_registry__assets')
+                field: asset_id
+
+  - name: int_fx__usd_irr_daily
+    description: Daily free-market USD/IRR close from TGJU.
+    columns:
+      - name: price_date
+        tests: [unique, not_null]
+      - name: usd_irr
+        tests: [not_null, positive]

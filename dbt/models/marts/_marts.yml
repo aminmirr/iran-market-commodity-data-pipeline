@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: dim_assets
+    description: One row per collected series, with its source, currency and price coverage.
+    columns:
+      - name: asset_id
+        description: Registry id, the key every fact table joins on.
+        tests: [unique, not_null]
+      - name: currency
+        tests:
+          - accepted_values:
+              arguments:
+                values: [IRR, USD, contracts]
+      - name: frequency
+        tests:
+          - accepted_values:
+              arguments:
+                values: [daily, weekly]
+
+  - name: dim_date
+    description: Calendar spine over the price history, with US and Tehran trading-day flags.
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+  - name: fct_daily_prices
+    description: >
+      Grain: one asset per trading day. Close in native currency and in USD
+      (Rial prices converted at the free-market dollar), with daily returns. Incremental.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, price_date]
+    columns:
+      - name: asset_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_assets')
+                field: asset_id
+      - name: price_date
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: close
+        tests: [not_null, positive]
+      - name: close_usd
+        description: Null only before the first dollar quote.
+        tests: [positive]
+
+  - name: fct_domestic_premium
+    description: "Grain: domestic asset per day. Premium of Tehran gold/silver over the converted world price."
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, price_date]
+    columns:
+      - name: asset_id
+        tests:
+          - accepted_values:
+              arguments:
+                values: [geram18, silver_999]
+      - name: premium_pct
+        tests: [not_null]
+
+  - name: fct_cot_positioning
+    description: "Grain: futures market per week. Managed-money net position, weekly change and 3-year z-score."
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [market, report_date]
+    columns:
+      - name: mm_net_pct_oi
+        tests: [not_null]
+
+  - name: fct_fund_nav_premium
+    description: "Grain: TSETMC fund per NAV date. Market price vs redemption NAV."
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, nav_date]
+    columns:
+      - name: asset_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_assets')
+                field: asset_id
+
+  - name: fct_retail_flows
+    description: "Grain: TSETMC instrument per trading day. Individual-investor net inflow and buyer power."
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, trade_date]
+
+  - name: mart_monthly_returns
+    description: "Grain: asset per month. Month-end close and monthly return, native and USD."
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, month_start]

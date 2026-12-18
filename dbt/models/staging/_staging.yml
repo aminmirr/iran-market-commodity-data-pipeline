@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: stg_registry__assets
+    description: Asset registry, one row per series.
+    columns:
+      - name: asset_id
+        tests: [unique, not_null]
+      - name: source
+        tests:
+          - accepted_values:
+              arguments:
+                values: [tgju, yahoo, tsetmc, cot]
+      - name: source_key
+        tests: [not_null]
+
+  - name: stg_tgju__daily_prices
+    description: TGJU daily bars with typed dates; empty OHLC fields filled from close.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [source_key, price_date]
+    columns:
+      - name: close
+        tests: [not_null, positive]
+
+  - name: stg_yahoo__daily_prices
+    description: Yahoo daily bars with typed dates.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [source_key, price_date]
+    columns:
+      - name: close
+        tests: [not_null, positive]
+
+  - name: stg_cftc__cot_positions
+    description: CFTC weekly positions for gold, silver and copper futures.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [market, report_date]
+    columns:
+      - name: market
+        tests:
+          - accepted_values:
+              arguments:
+                values: [gold, silver, copper]
+      - name: open_interest
+        tests: [positive]
+
+  - name: stg_tsetmc__instruments
+    columns:
+      - name: source_key
+        tests: [unique, not_null]
+
+  - name: stg_tsetmc__daily_prices
+    description: TSETMC daily prices for stocks and funds, unadjusted, IRR.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [source_key, price_date]
+    columns:
+      - name: source_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_tsetmc__instruments')
+                field: source_key
+
+  - name: stg_tsetmc__client_flows
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [source_key, trade_date]
+
+  - name: stg_tsetmc__fund_nav
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [source_key, nav_date]
