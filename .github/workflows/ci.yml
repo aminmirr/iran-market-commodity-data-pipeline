@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: pytest + dbt build (sample data)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --all-extras
+      - run: make sample
+      - run: make warehouse
+      - run: make dbt
+      - run: make test
+      - name: dbt docs
+        run: cd dbt && uv run dbt docs generate --static --profiles-dir .
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dbt/target
+          name: github-pages
+
+  airflow-dags:
+    name: Airflow DAG import + tests
+    runs-on: ubuntu-latest
+    env:
+      AIRFLOW_VERSION: "3.1.8"
+      AIRFLOW_HOME: /tmp/airflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          uv venv
+          uv pip install "apache-airflow==${AIRFLOW_VERSION}" pandas numpy pyyaml pytest duckdb \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-3.12.txt"
+      - run: .venv/bin/python -m pytest -q tests/pipeline
+
+  docs:
+    name: Publish dbt docs
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

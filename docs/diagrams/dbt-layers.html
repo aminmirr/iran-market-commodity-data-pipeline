@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market warehouse · dbt layers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f5f5f5; --paper-2: #ececec; --ink: #2d3142; --muted: #4f5d75;
+      --soft: #5a6580; --rule: rgba(45,49,66,0.12); --accent: #bf4520;
+      --accent-tint: rgba(191,69,32,0.08); --link: #2e5aa8;
+      --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', serif;
+      --mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    .frame { width: 100%; max-width: 1200px; }
+    .eyebrow { margin-bottom: 0.5rem; color: var(--muted); font: 500 0.66rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
+    h1 { margin-bottom: 1.5rem; color: var(--ink); font: 400 clamp(1.5rem, 2.4vw + 0.75rem, 2rem)/1.15 var(--serif); letter-spacing: -0.02em; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 768px; }
+    .tier-title { fill: var(--ink); font: 600 13px var(--sans); text-anchor: middle; }
+    .bucket, .field-value, .example-value { fill: var(--muted); font: 400 9px var(--mono); }
+    .bucket { text-anchor: middle; }
+    .field-value { color: var(--muted); }
+    .focal-text { fill: var(--accent); }
+    .field-label { fill: var(--ink); font: 600 11px var(--sans); }
+    .example-label, .arc-label, .path-tag { font-family: var(--mono); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .example-label { fill: var(--soft); font-size: 8px; }
+    .arc-label { font-size: 10px; text-anchor: middle; }
+    .path-title { fill: var(--ink); font: 600 11px var(--sans); }
+    .path-sub { fill: var(--muted); font: 400 9px var(--mono); }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">dbt · Medallion layers</p>
+    <h1>How raw market data becomes tested marts</h1>
+    <div class="diagram-container">
+          <svg viewBox="0 0 768 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="layers-title layers-desc">
+      <title id="layers-title">dbt layers of the market warehouse</title>
+      <desc id="layers-desc">Raw DuckDB tables are cleaned into staging views, unioned and converted to dollars in intermediate views, and modelled into tested fact and dimension tables in the marts layer.</desc>
+      <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+      <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+      <clipPath id="clip-0"><rect x="16" y="80" width="172" height="380" rx="6"/></clipPath>
+      <clipPath id="clip-1"><rect x="204" y="80" width="172" height="380" rx="6"/></clipPath>
+      <clipPath id="clip-2"><rect x="392" y="80" width="172" height="380" rx="6"/></clipPath>
+      <clipPath id="clip-3"><rect x="580" y="80" width="172" height="380" rx="6"/></clipPath>
+      </defs>
+      <rect width="768" height="548" fill="#f5f5f5"/>
+      <path d="M102 80 C102 0 290 0 290 80" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M290 80 C290 0 478 0 478 80" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M478 80 C478 0 666 0 666 80" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+      <text x="196" y="50" class="arc-label" fill="#4f5d75">CLEAN + TYPE</text>
+      <text x="384" y="50" class="arc-label" fill="#4f5d75">UNION + FX</text>
+      <text x="572" y="50" class="arc-label" fill="#bf4520">MODEL</text>
+      <!-- Raw -->
+      <rect x="16" y="80" width="172" height="380" rx="6" fill="#fff"/>
+      <rect x="16" y="80" width="172" height="50" fill="rgba(79,93,117,0.10)" clip-path="url(#clip-0)"/>
+      <rect x="16" y="80" width="172" height="380" rx="6" fill="none" stroke="#4f5d75"/>
+      <text x="102" y="106" class="tier-title">Raw</text>
+      <text x="102" y="144" class="bucket">raw.*</text>
+      <text x="32" y="180" class="field-label">Built by</text>
+      <foreignObject x="32" y="186" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">Python loader</div></foreignObject>
+      <text x="32" y="220" class="field-label">Materialized</text>
+      <foreignObject x="32" y="226" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">11 tables · full refresh</div></foreignObject>
+      <text x="32" y="260" class="field-label">Tests</text>
+      <foreignObject x="32" y="266" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">load fails on a missing table</div></foreignObject>
+      <text x="32" y="360" class="example-label">EXAMPLE MODELS</text>
+      <text x="32" y="374" class="example-value">prices · global_prices</text>
+      <text x="32" y="388" class="example-value">cot · ts_prices</text>
+      <!-- Staging -->
+      <rect x="204" y="80" width="172" height="380" rx="6" fill="#fff"/>
+      <rect x="204" y="80" width="172" height="50" fill="rgba(45,49,66,0.06)" clip-path="url(#clip-1)"/>
+      <rect x="204" y="80" width="172" height="380" rx="6" fill="none" stroke="#2d3142"/>
+      <text x="290" y="106" class="tier-title">Staging</text>
+      <text x="290" y="144" class="bucket">staging.stg_*</text>
+      <text x="220" y="180" class="field-label">Built by</text>
+      <foreignObject x="220" y="186" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">dbt views</div></foreignObject>
+      <text x="220" y="220" class="field-label">Materialized</text>
+      <foreignObject x="220" y="226" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">8 views · typed, renamed</div></foreignObject>
+      <text x="220" y="260" class="field-label">Tests</text>
+      <foreignObject x="220" y="266" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">grain · not_null · values</div></foreignObject>
+      <text x="220" y="360" class="example-label">EXAMPLE MODELS</text>
+      <text x="220" y="374" class="example-value">stg_tgju__daily_prices</text>
+      <text x="220" y="388" class="example-value">stg_cftc__cot_positions</text>
+      <!-- Intermediate -->
+      <rect x="392" y="80" width="172" height="380" rx="6" fill="#fff"/>
+      <rect x="392" y="80" width="172" height="50" fill="rgba(45,49,66,0.06)" clip-path="url(#clip-2)"/>
+      <rect x="392" y="80" width="172" height="380" rx="6" fill="none" stroke="#2d3142"/>
+      <text x="478" y="106" class="tier-title">Intermediate</text>
+      <text x="478" y="144" class="bucket">intermediate.int_*</text>
+      <text x="408" y="180" class="field-label">Built by</text>
+      <foreignObject x="408" y="186" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">dbt views</div></foreignObject>
+      <text x="408" y="220" class="field-label">Materialized</text>
+      <foreignObject x="408" y="226" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">2 views · unioned, joined</div></foreignObject>
+      <text x="408" y="260" class="field-label">Tests</text>
+      <foreignObject x="408" y="266" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">grain · relationships</div></foreignObject>
+      <text x="408" y="360" class="example-label">EXAMPLE MODELS</text>
+      <text x="408" y="374" class="example-value">int_daily_prices__unioned</text>
+      <text x="408" y="388" class="example-value">int_fx__usd_irr_daily</text>
+      <!-- Marts -->
+      <rect x="580" y="80" width="172" height="380" rx="6" fill="rgba(191,69,32,0.07)"/>
+      <rect x="580" y="80" width="172" height="50" fill="rgba(191,69,32,0.14)" clip-path="url(#clip-3)"/>
+      <rect x="580" y="80" width="172" height="380" rx="6" fill="none" stroke="#bf4520" stroke-width="1.6"/>
+      <text x="666" y="106" class="tier-title">Marts</text>
+      <text x="666" y="144" class="bucket focal-text">marts.fct_* · dim_*</text>
+      <text x="596" y="180" class="field-label">Built by</text>
+      <foreignObject x="596" y="186" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">dbt tables</div></foreignObject>
+      <text x="596" y="220" class="field-label">Materialized</text>
+      <foreignObject x="596" y="226" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">8 tables · 1 incremental</div></foreignObject>
+      <text x="596" y="260" class="field-label">Tests</text>
+      <foreignObject x="596" y="266" width="140" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="field-value" style="line-height:1.25">grain · FKs · 3 singular</div></foreignObject>
+      <text x="596" y="360" class="example-label">EXAMPLE MODELS</text>
+      <text x="596" y="374" class="example-value focal-text">fct_daily_prices</text>
+      <text x="596" y="388" class="example-value focal-text">fct_domestic_premium</text>
+      <rect x="16" y="476" width="360" height="56" rx="6" fill="#fff" stroke="rgba(45,49,66,0.20)"/>
+      <rect x="24" y="482" width="64" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+      <text x="56" y="491" class="path-tag" fill="#2d3142" font-size="7" text-anchor="middle">SQL PATH</text>
+      <text x="96" y="506" class="path-title">dbt build</text>
+      <text x="96" y="522" class="path-sub">staging → marts · every model tested each run</text>
+      <rect x="392" y="476" width="360" height="56" rx="6" fill="#fff" stroke="rgba(45,49,66,0.20)"/>
+      <rect x="400" y="482" width="84" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+      <text x="442" y="491" class="path-tag" fill="#2d3142" font-size="7" text-anchor="middle">PYTHON PATH</text>
+      <text x="492" y="506" class="path-title">python -m analysis.run</text>
+      <text x="492" y="522" class="path-sub">reads SQLite · writes metrics.json and .md</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
