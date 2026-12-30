@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          uv venv
+          uv venv --clear
           uv pip install "apache-airflow==${AIRFLOW_VERSION}" pandas numpy pyyaml pytest duckdb \
             --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-3.12.txt"
       - run: .venv/bin/python -m pytest -q tests/pipeline
